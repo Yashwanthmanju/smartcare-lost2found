@@ -299,6 +299,14 @@ app.listen(8000, () => {
   console.log("SmartCare Production Backend running on http://127.0.0.1:8000");
 });
 // Serve the built React website directly
+const frontendDist = path.join(__dirname, "..", "frontend", "dist");
+if (fs.existsSync(frontendDist)) {
+  app.use(express.static(frontendDist));
+  app.use((req, res) => {
+    res.sendFile(path.join(frontendDist, "index.html"));
+  });
+}
+
 const PORT = process.env.PORT || 8000;
 app.listen(PORT, () => {
   console.log(`SmartCare Production Backend running on port ${PORT}`);
